@@ -2,6 +2,13 @@
 NyaySetu - Streamlit UI
 Legal AI Assistant Interface
 """
+import os
+import streamlit as st
+from nyaysetu import get_nyaysetu
+
+# Streamlit Cloud stores secrets in st.secrets, not in environment variables
+if "GROQ_API_KEY" in st.secrets:
+    os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
 
 import streamlit as st
 from nyaysetu import get_nyaysetu
